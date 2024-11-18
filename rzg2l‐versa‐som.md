@@ -2,18 +2,28 @@
 
 >Yocto releases tested on Host machine versions
 
-   | Yocto | Host |
+   | Yocto | `Host` |
    | :--- | :--- |
-   | Dunfell | `Ubuntu 18.04` |
-   | Kirkstone | `Ubuntu 22.04` |
+   | Dunfell | `Ubuntu 20.04` |
 
 >Please ensure you have git installed in your host machine.
 
     sudo apt-get install git
 
->Create a work directory    
+
+>[!Note]
+>
+>Select the required `VLP-VERSION` variable from the table and use it in the repository clone commands. 
+
+   | VLP Release  | `VLP-VERSION` |
+   | :--- | :--- |
+   | v3.0.6 | `rz/g2l_v2l_vlp_v3.0.6` |
+
+>Clone renesas VLP sources 
  
-    mkdir calixto_workdir && cd calixto_workdir
+    git clone -b {VLP-VERSION} https://github.com/eaglelinuxplatform/calixto-rz-workspace.git
+>
+    cd calixto-rz-workspace
     
 
 >[!Note]
@@ -23,59 +33,62 @@
    | Yocto Release Name | Yocto Release Number | `YOCTO-VERSION` |
    | :--- | :--- | :--- |
    | Dunfell | 3.1 | `dunfell` |
-   | Kirkstone | 4.0 | `kirkstone` |
-
->Clone poky repository.
-
-    git clone -b {YOCTO-VERSION} git://git.yoctoproject.org/poky.git
 
 >Clone Calixto's Meta Layer.
 
-    git clone -b {YOCTO-VERSION}  https://github.com/eaglelinuxplatform/meta-calixto-ti.git
+    git clone -b {YOCTO-VERSION}  https://github.com/eaglelinuxplatform/meta-calixto-rz.git
 
 >Install the packages required for building the images
 
-    cd meta-calixto-ti
+    cd meta-calixto-rz
 >
     sudo ./install_prerequisites.sh 
->
-    cd ../
 
 >Setup the environment and Create yocto **build** directory.
 
-    cd poky
+    source ../poky/oe-init-build-env ../build
+
+>[!Note]
 >
-    source oe-init-build-env ../build
+>Select the required `MACHINE` variable from the table and use it in the following commands. 
 
->Add Calixto's Meta Layer to Yocto build system configuration 
-
-     bitbake-layers add-layer ../meta-calixto-ti/                
-
->Select the machine form the table and update the configuration in the **conf/local.conf** file.
-
-   | MACHINE | Details |
+   | `MACHINE` | Details |
    | :--- | :--- |
-   | `am335x-versa-nxt256` | 256MB DDR3 |
-   | `am335x-versa-nxt512` | 512MB DDR3 |
-   | `am335x-versa-nxt1024` | 1024MB DDR3 |
+   | `rzg2l-versa-1gb` | RZ/G2L Processor, 1GB DDR4 RAM, Versa SOM Family |
+   | `rzg2l-versa-2gb` | RZ/G2L Processor, 2GB DDR4 RAM, Versa SOM Family |
+
+>Copy configuration files to **conf** folder
+
+     cp ../meta-calixto-rz/docs/template/${MACHINE}/conf/* conf/               
 
 ## 2.  Building the Reference Image
 
 >Setup the environment: 
 
-    cd  calixto_workdir/poky
+    cd  cd calixto-rz-workspace/poky
 >
     source oe-init-build-env ../build
 
+>[!Note]
+>
+>Select the required `IMAGE` variable from the table and use it in the following commands. 
+
+   | `IMAGE` | Details |
+   | :--- | :--- |
+   | `calixto-image-minimal` | Minimal set of components |
+   | `calixto-image-bsp` | Minimal set of components plus audio support and some useful tools |
+   | `calixto-image-weston` | Standard image with graphics support |
+   | `calixto-image-qt` | Enable Qt LGPL version |
+
 >Run the bitbake command to initiate the build process
 
-    bitbake calixto-image-minimal
+    bitbake ${IMAGE}
 
 ## 3. Output Image Location
 
 >Yocto Generated Images will be in the following directory: 
 
-    ls calixto_workdir/build/tmp/deploy/images/<MACHINE>
+    ls calixto-rz-workspace/build/tmp/deploy/images/<MACHINE>
 
 ## 4. Booting
 
@@ -84,23 +97,21 @@
 > [!IMPORTANT]
 > First check whether following files are in the calixto-images location
 > 	
+>   - [x]  **bl2_bp.srec**
+> 
+>   - [x]  **fip.srec**
+> 
+>   - [x]  **FLASH_WRITER.mot**
+>
 >   - [x]  **create-sdcard-boot.sh**
 > 
->   - [x]  **MLO**
-> 
->   - [x]  **MLO.byteswap**
->
->   - [x]  **u-boot.img**
-> 
-
-
-    ls calixto_workdir/calixto-images/<MACHINE>/sdcard/
+    ls calixto-rz-workspace/calixto-images/<MACHINE>/sdcard/
 
 >Copy the rootfs to calixto-images folder
 
-    cd calixto_workdir/calixto-images/<MACHINE>/sdcard
+    cd calixto-rz-workspace/calixto-images/<MACHINE>/sdcard
 >
-    cp ../../../build/tmp/deploy/images/<MACHINE>/calixto-image-minimal-<MACHINE>-<TIMESTAMP>.rootfs.tar rootfs.tar 
+    cp ../../../build/tmp/deploy/images/<MACHINE>/<IMAGE>-<MACHINE>-<TIMESTAMP>.rootfs.tar rootfs.tar 
 
 >Insert SD Card in to the host system and prepare SD Card
 
@@ -108,23 +119,9 @@
  
 >Now insert the same SD Card to the slot in the board, power ON.
 
-### 4.2 eMMC
->
-To utilize the built-in eMMC as the **rootfs** location, it must first be flashed. The image can either be flashed after booting from an SD Card. In situations where one doesn't have an SD card slot built into their custom board, the image can also be flashed through Ethernet.
-> 
->- Flashing Image from SD Card.
->
->   - Boot from SD Card as described in the previous section. Then run following script in the target board.
->
-          root@am335x-versa-nxt:~# cd /etc/
-          root@am335x-versa-nxt:/etc# ./flash_emmc.sh
->
->   - After completion of flashing, Power OFF, Remove SD Card and Power ON. 
-
-
 ## 5. **Board power up and booting** ##
 
-   > Connect 12V DC power supply to J1 connector, Connect USB cable on serial interface J3
+   > Connect 12V DC power supply to J1 connector, Connect USB to UART converter on Debug serial interface connector J12
 
 ```
 Uart settings
