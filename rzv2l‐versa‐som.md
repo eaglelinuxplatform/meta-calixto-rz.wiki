@@ -21,7 +21,7 @@
 
 >Clone renesas VLP sources 
  
-    git clone -b {VLP-VERSION} https://github.com/eaglelinuxplatform/calixto-rz-workspace.git
+    git clone -b <VLP-VERSION> https://github.com/eaglelinuxplatform/calixto-rz-workspace.git
 >
     cd calixto-rz-workspace
     
@@ -36,7 +36,7 @@
 
 >Clone Calixto's Meta Layer.
 
-    git clone -b {YOCTO-VERSION}  https://github.com/eaglelinuxplatform/meta-calixto-rz.git
+    git clone -b <YOCTO-VERSION>  https://github.com/eaglelinuxplatform/meta-calixto-rz.git
 
 >Install the packages required for building the images
 
@@ -59,7 +59,7 @@
 
 >Copy configuration files to **conf** folder
 
-     cp ../meta-calixto-rz/docs/template/${MACHINE}/conf/* conf/               
+     cp ../meta-calixto-rz/docs/template/<MACHINE>/conf/* conf/               
 
 ## 2.  Building the Reference Image
 
@@ -82,7 +82,7 @@
 
 >Run the bitbake command to initiate the build process
 
-    bitbake ${IMAGE}
+    bitbake <IMAGE>
 
 ## 3. Output Image Location
 
