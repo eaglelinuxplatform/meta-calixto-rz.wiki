@@ -24,7 +24,15 @@
     git clone -b <VLP-VERSION> https://github.com/eaglelinuxplatform/calixto-rz-workspace.git
 >
     cd calixto-rz-workspace
-    
+
+>Download Graphics and Multimedia libraries
+  - [meta-rz-features](https://drive.google.com/file/d/1sQ9JisAKwG0PJYzLKk-w8AOOAlcNWpc8/view?usp=sharing)
+
+>Extract the meta layer to calixto rz workspace
+
+    cp /home/${USER}/Downloads/meta-rz-features.tar .
+>
+    tar -xvfp meta-rz-features.tar .    
 
 >[!Note]
 >
@@ -65,7 +73,7 @@
 
 >Setup the environment: 
 
-    cd  cd calixto-rz-workspace/poky
+    cd calixto-rz-workspace/poky
 >
     source oe-init-build-env ../build
 
