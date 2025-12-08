@@ -13,6 +13,7 @@ At Present, Calixto supports the following Products: SOMs, Gateways on Yocto:
 - [RZV2L-VERSA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-rz/wiki/rzv2l%E2%80%90versa%E2%80%90som)
 - [RZG2L-OPTIMA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-rz/wiki/rzg2l%E2%80%90optima%E2%80%90som)
 - [RZV2L-OPTIMA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-rz/wiki/rzv2l%E2%80%90optima%E2%80%90som)
+- [RZG2UL-TINY-SOM](https://github.com/eaglelinuxplatform/meta-calixto-rz/wiki/rzg2ul%E2%80%90tiny%E2%80%90som)
 
       
 Visit the website to explore all the features of our products: 
