@@ -130,7 +130,7 @@
 
 ## 5. **Board power up and booting** ##
 
-   > Connect 12V DC power supply to J1 connector, Connect USB to UART converter on Debug serial interface connector J12
+   > Connect 12V DC power supply to J5 connector, Connect USB to UART converter on Debug serial interface connector J6
 
 ```
 Uart settings
